@@ -1,0 +1,30 @@
+# Configuração do servidor da secretária no Fly.io
+app = "minha-secretaria" # troque pelo nome do seu app no Fly.io
+primary_region = "gru" # São Paulo
+
+[build]
+
+[env]
+  PORT = "3000"
+  AGENDA = "google"
+  MODELO = "claude-opus-5-5"
+  ESFORCO = "medium"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Sempre ligado: as conversas em andamento ficam na memória do servidor
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

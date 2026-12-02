@@ -1,0 +1,25 @@
+{
+  "name": "secretaria-whatsapp-ia",
+  "version": "1.0.0",
+  "description": "Secretária com IA no WhatsApp para um montador de móveis: orçamentos, agenda e atendimento",
+  "scripts": {
+    "simular": "node --env-file-if-exists=.env src/simulador.ts",
+    "servidor": "node --env-file-if-exists=.env src/servidor.ts",
+    "test": "node --test test/",
+    "checar": "tsc",
+    "testar-google": "node --env-file-if-exists=.env src/testar-google.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@googleapis/calendar": "^20.2.0",
+    "google-auth-library": "^11.3.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
